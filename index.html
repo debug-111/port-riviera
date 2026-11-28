@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Порт-Ривьера RP — город, деньги, оружие, твои правила</title>
+<meta name="description" content="Порт-Ривьера RP — криминальная RP-игра в открытом городе. Скачай лаунчер и играй бесплатно.">
+<style>
+:root{--pink:#ff3d8c;--pink2:#d926bf;--gold:#ffc84d;--bg:#07050f;--txt:#eef0fa;--dim:#9aa0bd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+/* ---------- заставка ---------- */
+#intro{position:fixed;inset:0;z-index:50;background:#040309;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s ease .1s}
+#intro.done{opacity:0;pointer-events:none}
+#intro .glow{position:absolute;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle,rgba(255,61,140,.42),transparent 62%);animation:pulse 2.4s ease-in-out infinite}
+#intro .logo{position:relative;font:900 92px/1 Impact,"Arial Black",sans-serif;letter-spacing:2px;background:linear-gradient(180deg,#ffe28a,#ffb21f 55%,#e07b00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,61,140,.7));transform:scale(.4);opacity:0;animation:pop .7s cubic-bezier(.2,1.6,.4,1) .15s forwards}
+#intro .name{position:relative;margin-top:26px;display:flex;gap:6px}
+#intro .name span{font:800 46px/1 "Bahnschrift","Arial Black",sans-serif;opacity:0;transform:translateY(18px);animation:up .4s cubic-bezier(.2,1.5,.4,1) forwards}
+#intro .line{position:relative;height:3px;width:0;background:var(--pink);margin-top:14px;animation:grow .5s ease 1.25s forwards}
+#intro .rp{position:relative;margin-top:12px;color:var(--gold);font:700 16px "Bahnschrift",sans-serif;letter-spacing:6px;opacity:0;animation:fade .4s ease 1.45s forwards}
+@keyframes pop{to{transform:scale(1);opacity:1}}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes grow{to{width:320px}}
+@keyframes fade{to{opacity:1}}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
+/* ---------- шапка ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
+header.solid{background:rgba(7,5,15,.85);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+header .wrap{display:flex;align-items:center;height:70px;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;font:800 18px "Bahnschrift",sans-serif;letter-spacing:1px}
+.brand b{font:900 26px Impact,sans-serif;background:linear-gradient(180deg,#ffe28a,#ffaa10);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{margin-left:auto;display:flex;gap:26px;color:var(--dim);font-size:15px}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;font:800 16px "Bahnschrift",sans-serif;letter-spacing:.5px;padding:14px 26px;border-radius:12px;box-shadow:0 10px 34px rgba(255,61,140,.4);transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 44px rgba(255,61,140,.55)}
+.btn::after{content:"";position:absolute;top:-40%;left:-60px;width:40px;height:180%;background:rgba(255,255,255,.28);transform:rotate(20deg);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60px}100%{left:110%}}
+.btn.small{padding:10px 18px;font-size:14px}
+.btn.ghost{background:rgba(255,255,255,.06);box-shadow:none;border:1px solid rgba(255,255,255,.14)}
+.btn.ghost::after{display:none}
+/* ---------- первый экран ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#0b0820 0%,#2a0d3d 48%,#5a1450 72%,#ff5a7a 100%)}
+.sun{position:absolute;left:62%;bottom:30%;width:300px;height:300px;border-radius:50%;background:linear-gradient(180deg,#ffd36b,#ff5d8f 70%);box-shadow:0 0 120px rgba(255,93,143,.7);-webkit-mask:repeating-linear-gradient(180deg,#000 0 18px,transparent 18px 26px);mask:repeating-linear-gradient(180deg,#000 0 18px,transparent 18px 26px)}
+.stars{position:absolute;inset:0 0 40% 0;background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 12%,#fff,transparent),radial-gradient(1px 1px at 85% 40%,#fff,transparent),radial-gradient(1px 1px at 10% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 35%,#fff,transparent);opacity:.7;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+.city{position:absolute;left:0;right:0;bottom:16%;height:46%}
+.city svg{position:absolute;bottom:0;width:200%;height:100%}
+.city .far{opacity:.55;animation:pan 90s linear infinite}
+.city .near{animation:pan 50s linear infinite}
+@keyframes pan{to{transform:translateX(-50%)}}
+.sea{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,#3a0f3e,#0b0617)}
+.sea::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,120,170,.22) 0 2px,transparent 2px 10px);animation:wave 3s linear infinite}
+@keyframes wave{to{background-position:0 10px}}
+.palm{position:absolute;bottom:15%;width:180px;opacity:.95}
+.palm.l{left:-20px}.palm.r{right:-10px;transform:scaleX(-1);width:230px}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font:900 clamp(56px,9vw,112px)/.95 "Bahnschrift","Arial Black",sans-serif;letter-spacing:1px;text-shadow:0 0 40px rgba(255,61,140,.55),0 6px 0 rgba(0,0,0,.35)}
+.hero .kick{color:var(--gold);font:700 15px "Bahnschrift",sans-serif;letter-spacing:4px;margin-bottom:18px}
+.hero p{font-size:21px;color:#e8dff3;margin:22px 0 34px;max-width:560px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .meta{margin-top:18px;color:var(--dim);font-size:14px}
+/* ---------- секции ---------- */
+section{padding:110px 0;position:relative}
+h2{font:900 46px/1.05 "Bahnschrift","Arial Black",sans-serif;margin-bottom:12px}
+.sub{color:var(--dim);font-size:18px;margin-bottom:46px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px;transition:transform .25s,border-color .25s,box-shadow .25s;opacity:0;transform:translateY(30px)}
+.card.in{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,1,.3,1),border-color .25s,box-shadow .25s}
+.card:hover{border-color:rgba(255,61,140,.55);box-shadow:0 18px 50px rgba(255,61,140,.18);transform:translateY(-4px)}
+.ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,rgba(255,61,140,.25),rgba(217,38,191,.18));margin-bottom:18px}
+.card h3{font:800 21px "Bahnschrift",sans-serif;margin-bottom:8px}
+.card p{color:var(--dim);line-height:1.55}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.step{position:relative;padding:28px 28px 28px 86px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:24px;top:24px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 20px "Bahnschrift",sans-serif;background:var(--pink);box-shadow:0 0 24px rgba(255,61,140,.6)}
+.step h3{font:800 19px "Bahnschrift",sans-serif;margin-bottom:6px}
+.step p{color:var(--dim)}
+.big{text-align:center;background:radial-gradient(ellipse at center,rgba(255,61,140,.22),transparent 65%)}
+.big h2{font-size:58px}
+.req{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:28px;color:var(--dim);font-size:15px}
+.req b{color:#fff}
+footer{padding:40px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:720px){nav{display:none}.sun{width:200px;height:200px}.hero p{font-size:18px}h2{font-size:36px}.big h2{font-size:40px}}
+</style>
+</head>
+<body>
+<div id="intro"><div class="glow"></div><div class="logo">PR</div><div class="name" id="nm"></div><div class="line"></div><div class="rp">ROLE PLAY</div></div>
+
+<header id="hd"><div class="wrap">
+  <div class="brand"><b>PR</b> ПОРТ-РИВЬЕРА</div>
+  <nav><a href="#about">Об игре</a><a href="#start">Как начать</a><a href="#news">Обновления</a></nav>
+  <a class="btn small dl" href="#">Скачать</a>
+</div></header>
+
+<section class="hero">
+  <div class="sky"></div><div class="stars"></div><div class="sun"></div>
+  <div class="city">
+    <svg class="far" viewBox="0 0 2400 400" preserveAspectRatio="none"><path fill="#2a0f3f" id="farp"/></svg>
+    <svg class="near" viewBox="0 0 2400 400" preserveAspectRatio="none"><path fill="#12081f" id="nearp"/><g id="win"></g></svg>
+  </div>
+  <div class="sea"></div>
+  <svg class="palm l" viewBox="0 0 200 400"><path fill="#0a0512" d="M98 400c4-90 10-170 2-250l8 1c8 80 4 160-2 249zM104 150c-30-30-70-36-100-22 34-6 66 6 92 30-36-14-74-6-96 18 30-18 66-16 96 0-24 10-44 34-50 62 16-26 36-44 62-52 4 28 0 58-14 84 22-24 32-56 30-86 26 16 44 42 50 72 2-36-18-66-46-86 34 0 62 14 80 36-12-32-44-52-80-52 32-12 64-6 90 12-26-28-66-34-100-18 18-20 46-30 74-28-34-10-70 0-92 24z"/></svg>
+  <svg class="palm r" viewBox="0 0 200 400"><path fill="#0a0512" d="M98 400c4-90 10-170 2-250l8 1c8 80 4 160-2 249zM104 150c-30-30-70-36-100-22 34-6 66 6 92 30-36-14-74-6-96 18 30-18 66-16 96 0-24 10-44 34-50 62 16-26 36-44 62-52 4 28 0 58-14 84 22-24 32-56 30-86 26 16 44 42 50 72 2-36-18-66-46-86 34 0 62 14 80 36-12-32-44-52-80-52 32-12 64-6 90 12-26-28-66-34-100-18 18-20 46-30 74-28-34-10-70 0-92 24z"/></svg>
+  <div class="wrap">
+    <div class="kick">КРИМИНАЛЬНАЯ RP-ИГРА · ОТКРЫТЫЙ ГОРОД</div>
+    <h1>ПОРТ-<br>РИВЬЕРА</h1>
+    <p>Город. Деньги. Оружие. Твои правила. Работай, вступай во фракции, покупай дома и машины — или грабь кассы и уходи от погони.</p>
+    <div class="cta">
+      <a class="btn dl" href="#">⬇ СКАЧАТЬ ЛАУНЧЕР</a>
+      <a class="btn ghost" href="#start">Как начать</a>
+    </div>
+    <div class="meta" id="ver">Windows · бесплатно · лаунчер сам скачает и обновит игру</div>
+  </div>
+</section>
+
+<section id="about"><div class="wrap">
+  <h2>Чем заняться в городе</h2>
+  <div class="sub">Сюжетная кампания и свободный RP-режим в одном городе</div>
+  <div class="grid">
+    <div class="card"><div class="ico">🏙️</div><h3>Живой город</h3><p>Светофоры, прохожие со своим характером, трафик, смена дня и ночи, радио в машинах.</p></div>
+    <div class="card"><div class="ico">🚔</div><h3>Погони как в GTA</h3><p>Звёзды розыска, зона поиска, вертолёт и блокпосты. Уйди из поля зрения — и копы потеряют след.</p></div>
+    <div class="card"><div class="ico">💼</div><h3>Работы и фракции</h3><p>Грузчик, курьер, таксист. Полиция и скорая — со своей формой, машинами и зарплатой.</p></div>
+    <div class="card"><div class="ico">🏠</div><h3>Дома и машины</h3><p>Покупай жильё, делай машину личной и вызывай её к себе. Тюнинг и покраска в автосервисе.</p></div>
+    <div class="card"><div class="ico">💰</div><h3>Ограбления</h3><p>Возьми кассу 24/7, бара или оружейки — и попробуй уйти с деньгами от полиции.</p></div>
+    <div class="card"><div class="ico">⭐</div><h3>Уровни и цели</h3><p>Опыт за работу и задания, бонус за каждый уровень, цели с наградами.</p></div>
+    <div class="card"><div class="ico">🗺️</div><h3>3D-карта</h3><p>Облети город прямо из меню и узнай, где какой дом, магазин и работа.</p></div>
+    <div class="card"><div class="ico">☁️</div><h3>Онлайн-аккаунт</h3><p>Один аккаунт на любом компьютере — прогресс сохраняется в облако.</p></div>
+  </div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2>Как начать играть</h2>
+  <div class="sub">Три шага — и ты в городе</div>
+  <div class="steps">
+    <div class="step"><h3>Скачай лаунчер</h3><p>Нажми «Скачать» — это один файл PortRivieraLauncher.exe.</p></div>
+    <div class="step"><h3>Зарегистрируйся</h3><p>Придумай логин и пароль прямо в лаунчере. Почта не нужна.</p></div>
+    <div class="step"><h3>Установи и играй</h3><p>Лаунчер сам скачает игру и будет обновлять её. Жми «Играть»!</p></div>
+  </div>
+</div></section>
+
+<section class="big" id="news"><div class="wrap">
+  <h2>Город ждёт тебя</h2>
+  <div class="sub" id="notes">Последнее обновление: онлайн-аккаунты, облачные сохранения и защита от вылетов</div>
+  <a class="btn dl" href="#">⬇ СКАЧАТЬ БЕСПЛАТНО</a>
+  <div class="req"><span><b>ОС:</b> Windows 10/11 (64-бит)</span><span><b>Место:</b> ~500 МБ</span><span><b>Интернет:</b> для входа и обновлений</span></div>
+</div></section>
+
+<footer><div class="wrap"><span>© Порт-Ривьера RP</span><span>Если Windows предупредит о неизвестном издателе — «Подробнее» → «Выполнить в любом случае».</span></div></footer>
+
+<script>
+var DL="https://github.com/debug-111/port-riviera/releases/latest/download/PortRivieraLauncher.exe";
+document.querySelectorAll(".dl").forEach(function(a){a.href=DL});
+// заставка
+var nm=document.getElementById("nm"),t="ПОРТ-РИВЬЕРА";
+for(var i=0;i<t.length;i++){var s=document.createElement("span");s.textContent=t[i];s.style.animationDelay=(.45+i*.055)+"s";nm.appendChild(s)}
+var intro=document.getElementById("intro");
+function endIntro(){intro.classList.add("done")}
+setTimeout(endIntro,2900);intro.addEventListener("click",endIntro);
+// город: силуэты повторяются каждые 1200 px, поэтому прокрутка бесшовная
+function rng(seed){var r=seed;return function(){r=(r*9301+49297)%233280;return r/233280}}
+function blds(seed,minw,maxw,minh,maxh){var R=rng(seed),a=[],x=0;while(x<1200){var w=Math.min(minw+R()*(maxw-minw),1200-x),h=minh+R()*(maxh-minh);a.push([x,w,h]);x+=w}return a}
+function path(a){var d="M0 400";[0,1200].forEach(function(o){a.forEach(function(b){d+=" L"+(b[0]+o)+" "+(400-b[2])+" L"+(b[0]+b[1]+o)+" "+(400-b[2])})});return d+" L2400 400Z"}
+var far=blds(7,40,90,120,320),near=blds(3,50,120,80,270);
+document.getElementById("farp").setAttribute("d",path(far));
+document.getElementById("nearp").setAttribute("d",path(near));
+var R2=rng(11),w1="";near.forEach(function(b){for(var yy=400-b[2]+12;yy<390;yy+=18)for(var xx=b[0]+8;xx<b[0]+b[1]-8;xx+=14)if(R2()<.32){var c=R2()<.7?"#ffcf6b":"#ff6fb0",op=(.5+R2()*.5).toFixed(2);
+ w1+='<rect x="'+xx+'" y="'+yy+'" width="6" height="8" fill="'+c+'" opacity="'+op+'"/><rect x="'+(xx+1200)+'" y="'+yy+'" width="6" height="8" fill="'+c+'" opacity="'+op+'"/>'}});
+document.getElementById("win").innerHTML=w1;
+// шапка и появление карточек
+var hd=document.getElementById("hd");addEventListener("scroll",function(){hd.classList.toggle("solid",scrollY>40)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){setTimeout(function(){e.target.classList.add("in")},i*70);io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".card").forEach(function(c){io.observe(c)});
+// версия из релиза
+fetch("https://api.github.com/repos/debug-111/port-riviera/releases/latest").then(function(r){return r.json()}).then(function(j){
+ if(!j||!j.tag_name)return;document.getElementById("ver").textContent="Версия "+j.tag_name.replace(/^v/,"")+" · Windows · бесплатно · лаунчер сам скачает и обновит игру";}).catch(function(){});
+</script>
+</body>
+</html>
